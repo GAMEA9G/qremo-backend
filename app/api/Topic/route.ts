@@ -16,7 +16,7 @@ export async function POST(request:Request) {
   const data = await request.json()
   const {id,name} = data
   const newTopic = await prisma.topic.create({
-    data:{name:name ,ChapterId:id }
+    data:{name:name ,ChapterId:id ,position:-1}
   })
   return NextResponse.json({ message:"New Topic Created succesfully",newTopic });
 }

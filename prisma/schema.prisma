@@ -1,6 +1,6 @@
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["driverAdapters"]
+  provider = "prisma-client"
+  output   = "../generated/prisma"
 }
 
 datasource db {
@@ -15,6 +15,8 @@ model User {
   syllabus   Syllabus? @relation(fields: [syllabusId], references: [id])
 
   progress UserChapterProgress[]
+
+  userTopicProgresses UserTopicProgress[]
 }
 
 model Syllabus {
@@ -28,9 +30,10 @@ model Subjects {
   id         Int       @id @default(autoincrement())
   name       String
   SyllabusId Int
-  icon        String?
+  icon       String?
   Topic      Chapter[]
   Syllabus   Syllabus  @relation(fields: [SyllabusId], references: [id])
+  Position   Int
 }
 
 model Chapter {
@@ -42,6 +45,7 @@ model Chapter {
   quiz      Quiz[]
   topic     Topic[]
   progress  UserChapterProgress[]
+  position  Int
 }
 
 model Notes {
@@ -80,18 +84,69 @@ model Topic {
   ChapterId Int
   QandA     QandA[]
   Chapter   Chapter @relation(fields: [ChapterId], references: [id])
+  position  Int
+
+  subTopics SubTopic[]
+
+  userTopicProgresses UserTopicProgress[]
+}
+
+model SubTopic {
+  id      Int    @id @default(autoincrement())
+  name    String
+  TopicId Int
+
+  Topic    Topic @relation(fields: [TopicId], references: [id])
+  position Int
+
+  questionGroups QuestionGroup[]
+}
+
+model QuestionGroup {
+  id         Int      @id @default(autoincrement())
+  name       String
+  SubTopicId Int
+  SubTopic   SubTopic @relation(fields: [SubTopicId], references: [id])
+  position   Int
+
+  questions QandA[]
+
+  @@unique([SubTopicId, name])
+  @@index([SubTopicId, position])
 }
 
 model QandA {
-  id       Int    @id @default(autoincrement())
+  id       Int     @id @default(autoincrement())
   Question String
   Option1  String
   Option2  String
   Option3  String
   Option4  String
-  Answer   String
-  TopicId  Int
-  Topic    Topic  @relation(fields: [TopicId], references: [id])
+  Option5  String?
+
+  QuestionGroupId Int
+  questionGroup   QuestionGroup @relation(fields: [QuestionGroupId], references: [id])
+
+  OriginalSolution String
+  EnhancedSolution String?
+  QuestionImages   String?
+  EquationsUsed    String?
+  SimulationLink   String?
+  NotesLinks       String?
+  NoteJson         String?
+  Tree             String?
+  CurrentNode      String?
+
+  isNumerical       Int
+  difficultyLevel   Float
+  avg_time_required Float
+  isLearnType       Int
+  CommonMistakes    String
+  Answer            String
+
+  topics Topic[]
+
+  @@index([QuestionGroupId])
 }
 
 model UserChapterProgress {
@@ -108,4 +163,20 @@ model UserChapterProgress {
   chapter Chapter @relation(fields: [chapterId], references: [id])
 
   @@unique([userId, chapterId])
+}
+
+model UserTopicProgress {
+  id      Int    @id @default(autoincrement())
+  userId  String
+  TopicId Int
+
+  scorePercent    Float?
+  progressPercent Float?
+  completed       Boolean  @default(false)
+  lastStudiedAt   DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  Topic Topic @relation(fields: [TopicId], references: [id])
+
+  @@unique([userId, TopicId])
 }

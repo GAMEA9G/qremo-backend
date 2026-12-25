@@ -1,4 +1,4 @@
-import 'server-only'
+
 import { SignJWT, jwtVerify } from 'jose'
 import { cookies } from 'next/headers'
  
@@ -21,8 +21,18 @@ export async function decrypt(session: string | undefined = '') {
       algorithms: ['HS256'],
     })
     return payload
-  } catch  {
-    console.log('Failed to verify session Error:${error}');
+  } catch(error)  {
+    console.log(`Failed to verify session Error:${error}`);
+    }
+  }
+  export async function getSession() {
+  try {
+    const session = (await cookies()).get('session')?.value
+  const payload = await decrypt(session)
+  return payload
+ 
+  } catch(error)  {
+    console.log(`Failed to verify session Error:${error}`);
     }
   }
 

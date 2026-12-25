@@ -16,7 +16,7 @@ export async function POST(request: NextRequest){
     const {name,SyllabusId } = data ;
     console.log(data)
     const newSubject = await prisma.subjects.create({
-      data: {SyllabusId:SyllabusId,name: name }
+      data: {name:name,SyllabusId:SyllabusId,Position:-1}
 })
     return NextResponse.json({message:"Created a new Subject Successfully: ",newSubject},{status: 200})
 }

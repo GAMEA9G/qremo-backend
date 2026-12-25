@@ -1,0 +1,24 @@
+PRAGMA foreign_keys = OFF;
+
+DROP TABLE IF EXISTS "UserTopicProgress";
+DROP TABLE IF EXISTS "UserChapterProgress";
+
+DROP TABLE IF EXISTS "_QandAToTopic";
+
+DROP TABLE IF EXISTS "QandA";
+DROP TABLE IF EXISTS "QuestionGroup";
+DROP TABLE IF EXISTS "SubTopic";
+DROP TABLE IF EXISTS "Topic";
+
+DROP TABLE IF EXISTS "QandA_quiz";
+DROP TABLE IF EXISTS "Quiz";
+DROP TABLE IF EXISTS "Notes";
+
+DROP TABLE IF EXISTS "Chapter";
+DROP TABLE IF EXISTS "Subjects";
+DROP TABLE IF EXISTS "User";
+DROP TABLE IF EXISTS "Syllabus";
+
+DROP TABLE IF EXISTS "_prisma_migrations";
+
+PRAGMA foreign_keys = ON;
