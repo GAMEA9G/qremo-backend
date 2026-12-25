@@ -1,18 +1,11 @@
-// Import needed packages
-import { PrismaClient } from '@prisma/client'
-import { PrismaLibSql } from '@prisma/adapter-libsql'
-// You can alternatively use the web version of the client if you're running in
-// a constrained environment where the standard libsql client doesn't work:
-// import { PrismaLibSql } from '@prisma/adapter-libsql/web'
+import { PrismaClient } from "@/generated/prisma/client";
+import { PrismaLibSql } from "@prisma/adapter-libsql";
 
-// Setup
-const connectionString = `${process.env.TURSO_DATABASE_URL}`
-const authToken = `${process.env.TURSO_AUTH_TOKEN}`
-
-// Init prisma client
 const adapter = new PrismaLibSql({
-  url: connectionString,
-  authToken,
-})
-const prisma = new PrismaClient({ adapter })
-export default prisma
+    url: process.env.TURSO_DATABASE_URL!,
+    authToken: process.env.TURSO_AUTH_TOKEN!,
+});
+
+const prisma = new PrismaClient({ adapter });
+
+export default prisma;
